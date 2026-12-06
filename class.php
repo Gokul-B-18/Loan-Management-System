@@ -33,7 +33,8 @@
 		}
 		
 		public function login($username, $password){
-			$query=$this->conn->prepare("SELECT * FROM `user` WHERE `username`='$username' && `password`='$password'") or die($this->conn->error);
+			$query=$this->conn->prepare("SELECT * FROM `user` WHERE `username`=? && `password`=?") or die($this->conn->error);
+			$query->bind_param("ss", $username, $password);
 			if($query->execute()){
 				
 				$result=$query->get_result();
